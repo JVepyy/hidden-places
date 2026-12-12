@@ -37,11 +37,11 @@
 
   <main id="main">
 
-    <!-- Hero photo: building, so black and white -->
+    <!-- Hero photo: the YMCA building from the street -->
     <figure class="hero">
-      <img class="photo--context" src="img/a4-ymca.jpg" width="1600" height="1067"
+      <img src="img/a4-ymca.jpg" width="1600" height="1067"
         alt="The old brick YMCA building on Karpatská street. A4 is inside. A sign for A4 hangs on the right side of the building.">
-      <figcaption class="credit">The YMCA building, home of A4. Photo: PosoniumAster (2016), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shown in black and white with one face blurred.</figcaption>
+      <figcaption class="credit">The YMCA building, home of A4. Photo: PosoniumAster (2016), <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, one face blurred.</figcaption>
     </figure>
 
     <div class="wrap">
@@ -71,7 +71,7 @@
               <dt>Way in</dt>
               <dd>
                 Inside the YMCA building, Karpatská 2. Go in and follow the way to the A4 space. From the street it does not look like a venue at all.
-                <img class="photo--context" src="img/a4-way-in.jpg" width="670" height="460" loading="lazy"
+                <img src="img/a4-way-in.jpg" width="670" height="460" loading="lazy"
                   alt="A big black A4 sign with an arrow on the corner of the YMCA building, above a small lawn.">
                 <span class="credit">The A4 sign on the YMCA building in 2016. Photo: PosoniumAster, CC BY-SA 4.0.</span>
               </dd>
@@ -128,7 +128,40 @@
                 <p class="night-line-times">23:31 00:01 00:31 01:31 02:31 03:31</p>
               </li>
             </ul>
-            <p class="note small">N44 stops here too, to Koliba or Hodžovo námestie. All night lines meet at Hlavná stanica: change there for your part of town. Every stop is a request stop, so wave at the driver.</p>
+
+            <!-- Which night line goes to each student area, from this place -->
+            <h3 class="area-lines-title">Night lines to student areas</h3>
+            <ul class="area-lines">
+              <li>
+                <p class="area-name">Mlynská dolina, dorms</p>
+                <p>For Družba, <span class="line-badge">N33</span> straight from Karpatská, towards Dlhé diely. Get off at Botanická záhrada. For Mlyny, <span class="line-badge">N33</span> or <span class="line-badge">N74</span> to Hlavná stanica, change to <span class="line-badge">N31</span> and get off at Cintorín Slávičie.</p>
+              </li>
+              <li>
+                <p class="area-name">Karlova Ves</p>
+                <p><span class="line-badge">N33</span> straight from Karpatská, towards Dlhé diely.</p>
+              </li>
+              <li>
+                <p class="area-name">Petržalka</p>
+                <p><span class="line-badge">N33</span> or <span class="line-badge">N74</span> to Hlavná stanica, change to <span class="line-badge">N80</span>, <span class="line-badge">N93</span> or <span class="line-badge">N95</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Ružinov</p>
+                <p><span class="line-badge">N74</span> straight from Karpatská, towards Vlčie hrdlo: Bajkalská, Trnavská cesta, DK Ružinov.</p>
+              </li>
+              <li>
+                <p class="area-name">Trnávka</p>
+                <p><span class="line-badge">N33</span> or <span class="line-badge">N74</span> to Hlavná stanica, change to <span class="line-badge">N61</span> towards the airport.</p>
+              </li>
+              <li>
+                <p class="area-name">Dúbravka</p>
+                <p><span class="line-badge">N33</span> or <span class="line-badge">N74</span> to Hlavná stanica, change to <span class="line-badge">N34</span> or <span class="line-badge">N21</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Rača, Račianska</p>
+                <p><span class="line-badge">N33</span> or <span class="line-badge">N74</span> to Hlavná stanica, change to <span class="line-badge">N55</span>.</p>
+              </li>
+            </ul>
+            <p class="note small">N44 stops here too, to Koliba or Hodžovo námestie. Every stop is a request stop, so wave at the driver.</p>
             <p class="note small">N33 has a new timetable from 13 Dec 2026. The N33 times above are the new ones.</p>
           </div>
 
@@ -157,7 +190,7 @@
             </form>
             <a class="external-link" href="https://search.idsbk.sk/index.html?language=en">IDS BK journey planner<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
             <p class="tip small">Night tip: wait at a main, well lit stop, and tell a friend which bus you take. Backup: Bolt or a taxi.</p>
-            <p class="credit">Times from imhd.sk and IDS BK, checked 12 Dec 2026. Night timetables change now and then, so the planner always has the newest times.</p>
+            <p class="credit">Times and night lines from imhd.sk, checked 12 Dec 2026. Dorm stops from ESN Comenius University. Night timetables change now and then, so the planner always has the newest times.</p>
           </div>
         </div>
       </section>
@@ -184,7 +217,7 @@
         <h2 class="section-title" id="week-title">On this week</h2>
         <p class="small">From the A4 programme, checked on 12 Dec 2026.</p>
         <ol class="event-list">
-          <li class="event">
+          <li class="event" id="fjord">
             <p>
               <span class="event-day">Monday</span>
               <time class="event-date" datetime="2026-12-14T19:00">14.12. 19:00</time>
@@ -193,9 +226,14 @@
               <h3 class="event-title"><a href="https://a4.sk/events/2026/12/14/fjord">Fjord</a></h3>
               <p class="event-place">A4 · film, Kino inak</p>
               <p class="event-price">€6, reduced €4, at the door €6.50</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://a4.sk/events/2026/12/14/fjord">Details on a4.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Fjord</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="apatiani">
             <p>
               <span class="event-day">Tuesday</span>
               <time class="event-date" datetime="2026-12-15T20:00">15.12. 20:00</time>
@@ -204,9 +242,14 @@
               <h3 class="event-title"><a href="https://a4.sk/events/2026/12/15/divadlo-skrat-apatiani-2026-zapisky-z-paranormalnej-plavby-5">Divadlo SkRAT: Apatiáni 2026</a></h3>
               <p class="event-place">A4 · theatre</p>
               <p class="event-price">€15 in advance, at the door €20 or €15 reduced</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://a4.sk/events/2026/12/15/divadlo-skrat-apatiani-2026-zapisky-z-paranormalnej-plavby-5">Details on a4.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Divadlo SkRAT: Apatiáni 2026</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="listening-session">
             <p>
               <span class="event-day">Wednesday</span>
               <time class="event-date" datetime="2026-12-16T19:00">16.12. 19:00</time>
@@ -215,9 +258,14 @@
               <h3 class="event-title"><a href="https://a4.sk/events/2026/12/16/vedla-komunitna-listening-session-ft-the-ills">Vedľa: listening session with The Ills</a></h3>
               <p class="event-place">A4 · music</p>
               <p class="event-price">Pay what you want, suggested €5</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://a4.sk/events/2026/12/16/vedla-komunitna-listening-session-ft-the-ills">Details on a4.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Vedľa: listening session with The Ills</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="super-8-years">
             <p>
               <span class="event-day">Wednesday</span>
               <time class="event-date" datetime="2026-12-16T19:00">16.12. 19:00</time>
@@ -226,9 +274,14 @@
               <h3 class="event-title"><a href="https://a4.sk/events/2026/12/16/there-is-no-place-like-home-video-the-super-8-years">There is no place like home video: The Super 8 Years</a></h3>
               <p class="event-place">A4 · film, Kino inak</p>
               <p class="event-price">€4, reduced €3, at the door €5</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://a4.sk/events/2026/12/16/there-is-no-place-like-home-video-the-super-8-years">Details on a4.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> There is no place like home video: The Super 8 Years</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="garaze">
             <p>
               <span class="event-day">Saturday</span>
               <time class="event-date" datetime="2026-12-19T19:00">19.12. 19:00</time>
@@ -237,6 +290,11 @@
               <h3 class="event-title"><a href="https://a4.sk/events/2026/12/19/garaze-v-a4-ndk-ensemble-ankramu-dytiachyi-sadochok">Garáže v A4: NDK Ensemble, Ankramu, dytiachyi sadochok</a></h3>
               <p class="event-place">A4 · concert</p>
               <p class="event-price">Suggested entry €6</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://a4.sk/events/2026/12/19/garaze-v-a4-ndk-ensemble-ankramu-dytiachyi-sadochok">Details on a4.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Garáže v A4: NDK Ensemble, Ankramu, dytiachyi sadochok</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
         </ol>
@@ -252,7 +310,7 @@
             <span class="next-place-name">Nová Cvernovka</span>
             <span class="next-place-line">Creative centre with 132 studios in a former school, Račianska 78.</span>
           </span>
-          <img class="photo--context" src="img/cvernovka-thumb.jpg" width="800" height="600" alt="" loading="lazy">
+          <img src="img/cvernovka-thumb.jpg" width="800" height="600" alt="" loading="lazy">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </nav>

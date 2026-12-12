@@ -1,7 +1,7 @@
 // Hidden Places Bratislava: small JavaScript for the whole site.
 // Four features:
 // 1. Menu button on the phone
-// 2. Share button (phone share menu, or copy the link)
+// 2. Share buttons for a place and for one event (phone share menu, or copy the link)
 // 3. "Plan my way home" form (adds "Bratislava" to what you type)
 // 4. Green "Today" tag on events that happen today
 
@@ -28,38 +28,67 @@ if (menuButton && siteNav) {
 }
 
 
-// ---------- 2. Share button ----------
+// ---------- 2. Share buttons ----------
 
+// One function does the sharing for every Share button on the site.
+// title:     short title for the share menu
+// text:      the message friends get
+// url:       the link friends get
+// statusBox: the <p aria-live="polite"> where we write "Copied"
+function shareSomething(title, text, url, statusBox) {
+  if (navigator.share) {
+    // Phones: open the phone's own share menu (Messenger, WhatsApp ...)
+    navigator.share({ title: title, text: text, url: url }).catch(function () {
+      // The person closed the share menu: nothing to do
+    });
+  } else if (navigator.clipboard) {
+    // Computers without a share menu: copy the text and the link instead
+    navigator.clipboard.writeText(text + "\n" + url).then(function () {
+      statusBox.textContent = "Link copied. Paste it in your group chat.";
+    }).catch(function () {
+      // Copying was blocked: show the link so it can be copied by hand
+      statusBox.textContent = "Copy this link: " + url;
+    });
+  } else {
+    // Very old browsers: show the link so it can be copied by hand
+    statusBox.textContent = "Copy this link: " + url;
+  }
+}
+
+// 2a. Share the whole place (the button in "Before you go")
 const shareButton = document.querySelector(".share-button");
-const shareStatus = document.querySelector(".share-status");
+const shareStatus = document.querySelector(".before-you-go .share-status");
 
 if (shareButton) {
   shareButton.addEventListener("click", function () {
-    const shareData = {
-      title: document.title,
-      text: "Look at this place in Bratislava",
-      url: window.location.href
-    };
-
-    if (navigator.share) {
-      // Phones: open the phone's own share menu (Messenger, WhatsApp ...)
-      navigator.share(shareData).catch(function () {
-        // The person closed the share menu: nothing to do
-      });
-    } else if (navigator.clipboard) {
-      // Computers without a share menu: copy the link instead
-      navigator.clipboard.writeText(window.location.href).then(function () {
-        shareStatus.textContent = "Link copied. Paste it in your group chat.";
-      }).catch(function () {
-        // Copying was blocked: show the link so it can be copied by hand
-        shareStatus.textContent = "Copy this link: " + window.location.href;
-      });
-    } else {
-      // Very old browsers: show the link so it can be copied by hand
-      shareStatus.textContent = "Copy this link: " + window.location.href;
-    }
+    shareSomething(document.title, "Look at this place in Bratislava", window.location.href, shareStatus);
   });
 }
+
+// 2b. Share one event (the small Share button in each event row)
+const eventShareButtons = document.querySelectorAll(".event-share");
+
+eventShareButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    // The <li class="event"> around the button that was pressed
+    const eventRow = button.closest(".event");
+
+    // Read the facts from the row itself, so the HTML is the only place they are written
+    const title = eventRow.querySelector(".event-title").textContent.trim();
+    const place = eventRow.querySelector(".event-place").textContent.trim();
+    const day = eventRow.querySelector(".event-day").textContent.trim();
+    const time = eventRow.querySelector(".event-date").textContent.trim();
+    const price = eventRow.querySelector(".event-price").textContent.trim();
+
+    // Link to this page, jumping straight to the event: page.html#event-id
+    // split("#")[0] removes an old #anchor if the address already has one
+    const url = window.location.href.split("#")[0] + "#" + eventRow.id;
+
+    const text = title + "\n" + place + "\n" + day + " " + time + "\n" + price;
+
+    shareSomething(title, text, url, eventRow.querySelector(".share-status"));
+  });
+});
 
 
 // ---------- 3. Plan my way home ----------

@@ -440,6 +440,36 @@ a:hover {
   margin-top: var(--space-4);
 }
 
+/* Photo in the intro: a wide strip on the phone */
+.intro-photo {
+  margin-top: var(--space-5);
+}
+
+.intro-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Desktop: text on the left, photo on the right, so the hero fills the width */
+@media (min-width: 1024px) {
+  .intro {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-6);
+    align-items: end;
+    padding-top: var(--space-6);
+  }
+
+  .intro-photo {
+    margin-top: 0;
+  }
+
+  .intro-photo img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
 /* Place list: a plain ruled list like the Berghain programme */
 .place-list {
   border-top: var(--line);
@@ -635,6 +665,56 @@ a:hover {
   color: var(--grey);
 }
 
+/* "Details on a4.sk" link and Share button under each event */
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+/* Padding makes the link 44px tall to tap; nowrap keeps the arrow next to the text */
+.event-details {
+  display: inline-block;
+  padding: 12px 0;
+  font: 500 var(--fs-label) / 20px var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Small outlined button, at least 44px tall so it is easy to tap */
+.event-share {
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  border: 1px solid var(--grey);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font: 500 var(--fs-label) / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.event-share:hover {
+  background: var(--white);
+  color: var(--night);
+}
+
+/* The event row a shared link jumps to (page.html#fjord) gets a panel colour */
+.event {
+  scroll-margin-top: var(--space-4);
+}
+
+.event:target {
+  padding-left: 12px;
+  padding-right: 12px;
+  background: var(--panel);
+}
+
+.event .share-status {
+  min-height: 0;
+  margin-top: 0;
+}
+
 .programme-links {
   margin-top: var(--space-4);
   display: grid;
@@ -675,11 +755,8 @@ a:hover {
   padding: 0 var(--margin);
 }
 
-/* Photos of buildings and streets are black and white,
-   so colour always means "this is what it looks like inside" */
-.photo--context {
-  filter: grayscale(1);
-}
+/* All photos are shown in colour. In the first version the building
+   photos were black and white, but testers found the pages too grey. */
 
 .place-intro {
   padding: var(--space-4) 0 28px;
@@ -928,6 +1005,44 @@ a:hover {
   margin-top: var(--space-2);
   font: 400 var(--fs-data) / 1.5 var(--font-mono);
   word-spacing: 0.2em;
+}
+
+/* Which way the bus goes, above its times (Kácečko has one line, two directions) */
+.night-line-direction {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--grey);
+}
+
+/* "Night lines to student areas": a ruled list, area name on top */
+.area-lines-title {
+  margin-top: var(--space-5);
+  font-size: var(--fs-ui);
+}
+
+.area-lines {
+  margin-top: 12px;
+  border-bottom: var(--line);
+}
+
+.area-lines li {
+  padding: 12px 0;
+  border-top: var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.9;
+}
+
+.area-name {
+  font: 500 var(--fs-label) / 1.6 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Badges inside a sentence: a bit smaller than in the departures list */
+.area-lines .line-badge {
+  padding: 1px 6px;
+  font-size: var(--fs-label);
 }
 
 .getting-home .note {

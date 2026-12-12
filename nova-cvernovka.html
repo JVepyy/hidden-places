@@ -105,7 +105,44 @@
                 <p class="night-line-times">23:43 00:13 00:43 01:43 02:43 03:43</p>
               </li>
             </ul>
-            <p class="note small">All night lines meet at Hlavná stanica: change there for your part of town. Every stop is a request stop, so wave at the driver.</p>
+
+            <!-- Which night line goes to each student area, from this place -->
+            <h3 class="area-lines-title">Night lines to student areas</h3>
+            <ul class="area-lines">
+              <li>
+                <p class="area-name">Mlynská dolina, dorms</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica. For Družba, change to <span class="line-badge">N33</span> or <span class="line-badge">N34</span> and get off at Botanická záhrada. For Mlyny, change to <span class="line-badge">N31</span> and get off at Cintorín Slávičie.</p>
+              </li>
+              <li>
+                <p class="area-name">Karlova Ves</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica, change to <span class="line-badge">N33</span> or <span class="line-badge">N34</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Petržalka</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica, change to <span class="line-badge">N80</span>, <span class="line-badge">N93</span> or <span class="line-badge">N95</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Ružinov</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica, change to <span class="line-badge">N61</span>, <span class="line-badge">N70</span> or <span class="line-badge">N74</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Trnávka</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica, change to <span class="line-badge">N61</span> towards the airport.</p>
+              </li>
+              <li>
+                <p class="area-name">Dúbravka</p>
+                <p><span class="line-badge">N55</span> to Hlavná stanica, change to <span class="line-badge">N34</span> or <span class="line-badge">N21</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Rača</p>
+                <p><span class="line-badge">N55</span> straight from Nám. Biely kríž, towards Rača.</p>
+              </li>
+              <li>
+                <p class="area-name">Račianska, towards town</p>
+                <p><span class="line-badge">N55</span> straight from Nám. Biely kríž, towards Hlavná stanica: Mladá garda, Riazanská, Pionierska.</p>
+              </li>
+            </ul>
+            <p class="note small">Every stop is a request stop, so wave at the driver.</p>
             <p class="note small">Careful: the stop called "Cvernovka" on line N61 is in another part of the city, not here.</p>
           </div>
 
@@ -134,7 +171,7 @@
             </form>
             <a class="external-link" href="https://search.idsbk.sk/index.html?language=en">IDS BK journey planner<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
             <p class="tip small">Night tip: wait at a main, well lit stop, and tell a friend which bus you take. Backup: Bolt or a taxi.</p>
-            <p class="credit">Times from imhd.sk and IDS BK, checked 12 Dec 2026. Night timetables change now and then, so the planner always has the newest times.</p>
+            <p class="credit">Times and night lines from imhd.sk, checked 12 Dec 2026. Dorm stops from ESN Comenius University. Night timetables change now and then, so the planner always has the newest times.</p>
           </div>
         </div>
       </section>
@@ -196,7 +233,7 @@
         </div>
         <div class="photo-grid section">
           <figure>
-            <img class="photo--context" src="img/cvernovka-old.jpg" width="1600" height="1200" loading="lazy"
+            <img src="img/cvernovka-old.jpg" width="1600" height="1200" loading="lazy"
             alt="A long pink factory building with two towers behind a fence: the old Cvernovka thread factory in 2008.">
             <figcaption class="credit">Where it started: the old Cvernovka thread factory in 2008. Photo: Wizzard, public domain.</figcaption>
           </figure>
@@ -207,7 +244,7 @@
         <h2 class="section-title" id="week-title">On this week</h2>
         <p class="small">From the Nová Cvernovka programme, checked on 12 Dec 2026.</p>
         <ol class="event-list">
-          <li class="event">
+          <li class="event" id="woodwork-evening">
             <p>
               <span class="event-day">Wednesday</span>
               <time class="event-date" datetime="2026-12-16T17:30">16.12. 17:30</time>
@@ -215,10 +252,15 @@
             <div>
               <h3 class="event-title"><a href="https://novacvernovka.eu/program/drevarsky-kruzok-pre-dospelych">Woodwork evening for adults</a></h3>
               <p class="event-place">Nová Cvernovka, MakerSpace · club</p>
-              <p class="event-price">Entries bought in packages, pick your own dates</p>
+              <p class="event-price">Entries in packages, pick your own dates. Price on novacvernovka.eu</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://novacvernovka.eu/program/drevarsky-kruzok-pre-dospelych">Details on novacvernovka.eu<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Woodwork evening for adults</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="jewellery-evening">
             <p>
               <span class="event-day">Thursday</span>
               <time class="event-date" datetime="2026-12-17T17:30">17.12. 17:30</time>
@@ -226,18 +268,28 @@
             <div>
               <h3 class="event-title"><a href="https://novacvernovka.eu/program/sperkarsky-kruzok-pre-dospelych-dec2">Jewellery evening for adults</a></h3>
               <p class="event-place">Nová Cvernovka, MakerSpace, 1st floor · club</p>
-              <p class="event-price">Details on novacvernovka.eu</p>
+              <p class="event-price">Price on novacvernovka.eu</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://novacvernovka.eu/program/sperkarsky-kruzok-pre-dospelych-dec2">Details on novacvernovka.eu<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Jewellery evening for adults</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="woodwork-course">
             <p>
               <span class="event-day">Saturday</span>
               <time class="event-date" datetime="2026-12-19T09:00">19.12. 09:00</time>
             </p>
             <div>
               <h3 class="event-title"><a href="https://novacvernovka.eu/program/stolarstvo-pre-pokrocilych-2">Woodwork course for advanced makers</a></h3>
-              <p class="event-place">Nová Cvernovka · course</p>
-              <p class="event-price">Details on novacvernovka.eu</p>
+              <p class="event-place">Nová Cvernovka · course, 09:00 to 17:00</p>
+              <p class="event-price">€160</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://novacvernovka.eu/program/stolarstvo-pre-pokrocilych-2">Details on novacvernovka.eu<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Woodwork course for advanced makers</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
         </ol>

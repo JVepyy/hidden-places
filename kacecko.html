@@ -83,7 +83,7 @@
             </div>
             <div class="fact">
               <dt>Pay</dt>
-              <dd>Card at the bar. The film and series quiz is paid in cash.</dd>
+              <dd>Bar: card is fine. Door: bring some cash to be safe. The film and series quiz is paid in cash.</dd>
             </div>
             <div class="fact fact--instagram">
               <dt>Instagram</dt>
@@ -114,17 +114,50 @@
           <div>
             <p class="label">Getting home</p>
             <h2 id="home-title">Night bus from Centrum</h2>
+            <!-- One line, two directions: each direction says where it goes -->
             <ul class="night-lines">
               <li class="night-line">
-                <p class="night-line-head"><span class="line-badge">N61</span> to Hlavná stanica</p>
+                <p class="night-line-head"><span class="line-badge">N61</span> from Centrum, two directions</p>
+                <p class="night-line-direction">To Hlavná stanica, where you change to other night lines</p>
                 <p class="night-line-times">00:15 01:15 02:15 03:15 04:15</p>
-              </li>
-              <li class="night-line">
-                <p class="night-line-head"><span class="line-badge">N61</span> to Autobusová stanica and the airport</p>
+                <p class="night-line-direction">To the airport, through Ružinov and Trnávka</p>
                 <p class="night-line-times">23:34 00:04 00:34 01:34 02:34 03:34</p>
               </li>
             </ul>
-            <p class="note small">All night lines meet at Hlavná stanica. Change there for your part of town. Night lines run from about 23:30 to 04:30, and every stop is a request stop: wave at the driver.</p>
+
+            <!-- Which night line goes to each student area, from this place -->
+            <h3 class="area-lines-title">Night lines to student areas</h3>
+            <ul class="area-lines">
+              <li>
+                <p class="area-name">Mlynská dolina, dorms</p>
+                <p><span class="line-badge">N61</span> to Hlavná stanica. For Družba, change to <span class="line-badge">N33</span> or <span class="line-badge">N34</span> and get off at Botanická záhrada. For Mlyny, change to <span class="line-badge">N31</span> and get off at Cintorín Slávičie.</p>
+              </li>
+              <li>
+                <p class="area-name">Karlova Ves</p>
+                <p><span class="line-badge">N61</span> to Hlavná stanica, change to <span class="line-badge">N33</span> or <span class="line-badge">N34</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Petržalka</p>
+                <p><span class="line-badge">N61</span> to Hlavná stanica, change to <span class="line-badge">N80</span>, <span class="line-badge">N93</span> or <span class="line-badge">N95</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Ružinov</p>
+                <p><span class="line-badge">N61</span> straight from Centrum, towards the airport: Trhovisko, Ružová dolina, Drieňová. For Bajkalská, change at Hlavná stanica to <span class="line-badge">N74</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Trnávka</p>
+                <p><span class="line-badge">N61</span> straight from Centrum, towards the airport: Bulharská, Pri zvonici.</p>
+              </li>
+              <li>
+                <p class="area-name">Dúbravka</p>
+                <p><span class="line-badge">N61</span> to Hlavná stanica, change to <span class="line-badge">N34</span> or <span class="line-badge">N21</span>.</p>
+              </li>
+              <li>
+                <p class="area-name">Rača, Račianska</p>
+                <p><span class="line-badge">N61</span> to Hlavná stanica, change to <span class="line-badge">N55</span>.</p>
+              </li>
+            </ul>
+            <p class="note small">Night lines run from about 23:30 to 04:30, and every stop is a request stop: wave at the driver.</p>
           </div>
 
           <div>
@@ -153,7 +186,7 @@
             </form>
             <a class="external-link" href="https://search.idsbk.sk/index.html?language=en">IDS BK journey planner<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
             <p class="tip small">Night tip: wait at a main, well lit stop, and tell a friend which bus you take. Backup: Bolt or a taxi.</p>
-            <p class="credit">Times from imhd.sk and IDS BK, checked 12 Dec 2026. Night timetables change now and then, so the planner always has the newest times.</p>
+            <p class="credit">Times and night lines from imhd.sk, checked 12 Dec 2026. Dorm stops from ESN Comenius University. Night timetables change now and then, so the planner always has the newest times.</p>
           </div>
         </div>
       </section>
@@ -195,7 +228,7 @@
         <h2 class="section-title" id="week-title">On this week</h2>
         <p class="small">From the Kácečko programme, checked on 12 Dec 2026.</p>
         <ol class="event-list">
-          <li class="event">
+          <li class="event" id="language-cafe">
             <p>
               <span class="event-day">Monday</span>
               <time class="event-date" datetime="2026-12-14T17:00">14.12. 17:00</time>
@@ -204,9 +237,14 @@
               <h3 class="event-title"><a href="https://www.kacecko.sk/">Language café</a></h3>
               <p class="event-place">Kácečko · Jazyková kaviareň</p>
               <p class="event-price">Free</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Language café</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="refresher-quiz">
             <p>
               <span class="event-day">Monday</span>
               <time class="event-date" datetime="2026-12-14T18:00">14.12. 18:00</time>
@@ -215,9 +253,14 @@
               <h3 class="event-title"><a href="https://www.kacecko.sk/">Refresher quiz</a></h3>
               <p class="event-place">Kácečko · quiz</p>
               <p class="event-price">€7</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Refresher quiz</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="christmas-thursdays">
             <p>
               <span class="event-day">Thursday</span>
               <time class="event-date" datetime="2026-12-17T20:00">17.12. 20:00</time>
@@ -226,9 +269,14 @@
               <h3 class="event-title"><a href="https://www.kacecko.sk/">Christmas Thursdays with Adam Lavier</a></h3>
               <p class="event-place">Kácečko · music</p>
               <p class="event-price">Free</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Christmas Thursdays with Adam Lavier</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="uz-je-dobre">
             <p>
               <span class="event-day">Friday</span>
               <time class="event-date" datetime="2026-12-18T20:00">18.12. 20:00</time>
@@ -237,9 +285,14 @@
               <h3 class="event-title"><a href="https://www.kacecko.sk/">UŽ JE DOBRE with Beyuz</a></h3>
               <p class="event-place">Kácečko · every Friday</p>
               <p class="event-price">Free</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> UŽ JE DOBRE with Beyuz</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="party-daniu">
             <p>
               <span class="event-day">Friday</span>
               <time class="event-date" datetime="2026-12-18T22:00">18.12. 22:00</time>
@@ -247,10 +300,15 @@
             <div>
               <h3 class="event-title"><a href="https://www.kacecko.sk/">Party with Daniu &amp; Maiklknight</a></h3>
               <p class="event-place">Kácečko · party, 18+</p>
-              <p class="event-price">Free before 23:00, then entry at the door</p>
+              <p class="event-price">Free before 23:00, then about €10</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Party with Daniu & Maiklknight</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
-          <li class="event">
+          <li class="event" id="freedom-90s">
             <p>
               <span class="event-day">Saturday</span>
               <time class="event-date" datetime="2026-12-19T22:00">19.12. 22:00</time>
@@ -258,7 +316,12 @@
             <div>
               <h3 class="event-title"><a href="https://www.facebook.com/events/1166723575946718">Freedom 90s Party with DJ Majco</a></h3>
               <p class="event-place">Kácečko, big hall · party, 18+</p>
-              <p class="event-price">Free before 23:00, then entry at the door</p>
+              <p class="event-price">Free before 23:00, then about €10</p>
+              <div class="event-actions">
+                <a class="event-details" href="https://www.facebook.com/events/1166723575946718">Details on Facebook<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Freedom 90s Party with DJ Majco</span></button>
+              </div>
+              <p class="share-status" aria-live="polite"></p>
             </div>
           </li>
         </ol>
@@ -275,7 +338,7 @@
             <span class="next-place-name">A4</span>
             <span class="next-place-line">Space for contemporary culture in the YMCA building, Karpatská 2.</span>
           </span>
-          <img class="photo--context" src="img/a4-thumb.jpg" width="800" height="479" alt="" loading="lazy">
+          <img src="img/a4-thumb.jpg" width="800" height="479" alt="" loading="lazy">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </nav>
