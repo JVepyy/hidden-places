@@ -1,0 +1,1202 @@
+/* =========================================================
+   Hidden Places Bratislava: one shared stylesheet
+   Based on docs/style-guide.md (style tile v2).
+   Phone first: the base styles are for a 390 px phone.
+   Bigger screens are added with min-width media queries.
+   ========================================================= */
+
+
+/* ---------- 1. Design tokens (from the style guide) ---------- */
+
+:root {
+  /* colour */
+  --night: #0F0F0F;
+  --panel: #1C1C1C;
+  --rule: #3D3D3D;
+  --grey: #9E9E9E;
+  --white: #F2F2F2;
+  --ink-grey: #595959;
+  --green: #8EDC9B; /* accent: Today, night lines, focus only */
+
+  /* type */
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --fs-display: 3rem;      /* 48px, desktop 88px */
+  --fs-h1: 2rem;           /* 32px, desktop 48px */
+  --fs-h2: 1.5rem;         /* 24px, desktop 32px */
+  --fs-body: 1.125rem;     /* 18px */
+  --fs-ui: 1.0625rem;      /* 17px */
+  --fs-data: 1rem;         /* 16px */
+  --fs-small: 0.9375rem;   /* 15px */
+  --fs-label: 0.8125rem;   /* 13px, uppercase */
+  --fs-credit: 0.75rem;    /* 12px, photo credits */
+  --ls-label: 0.06em;
+
+  /* spacing, 8 point system */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  /* lines */
+  --line: 1px solid var(--rule);
+  --line-section: 2px solid var(--white);
+  --line-next: 4px solid var(--white);
+
+  /* layout */
+  --max-width: 1200px;
+  --margin: 16px;           /* side margin on the phone */
+  --section-gap: var(--space-6);
+
+  /* accessibility */
+  --tap-min: 44px;
+  --button-height: 52px;
+}
+
+/* Bigger type and more space on desktop */
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: 5.5rem;
+    --fs-h1: 3rem;
+    --fs-h2: 2rem;
+    --margin: 24px;
+    --section-gap: var(--space-8);
+  }
+}
+
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--white);
+  font: 400 var(--fs-body) / 1.5 var(--font-sans);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+}
+
+/* Links: always underlined, so colour is never the only sign */
+a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  background: var(--white);
+  color: var(--night);
+}
+
+/* Keyboard focus: green ring on the dark page */
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Respect people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ---------- 3. Small helpers ---------- */
+
+/* Centred content column with side margins */
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+/* Small monospace label, like the labels on Resident Advisor */
+.label {
+  font: 500 var(--fs-label) / 1.4 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+/* Monospace data: times, addresses, stops */
+.data {
+  font: 400 var(--fs-data) / 1.5 var(--font-mono);
+}
+
+.small {
+  font-size: var(--fs-small);
+  line-height: 22px;
+  color: var(--grey);
+}
+
+/* Hidden on screen, but read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Icons are inline SVG and take the text colour */
+.icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--small {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+  margin-left: 2px;
+}
+
+/* Skip link: shown when it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--margin);
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--white);
+  color: var(--night);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+
+/* ---------- 4. Header and navigation ---------- */
+
+.site-header {
+  border-bottom: var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+/* Word mark: "Hidden Places" with "BRATISLAVA" under it */
+.logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: var(--space-1) 0;
+  text-decoration: none;
+}
+
+.logo-name {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.logo-city {
+  font: 400 11px / 1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.logo:hover .logo-city {
+  color: var(--night);
+}
+
+.menu-button {
+  min-width: 64px;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--grey);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font: 500 var(--fs-label) / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--white);
+  color: var(--night);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+/* When JavaScript runs, the menu is closed until the button is pressed */
+.js .site-nav {
+  display: none;
+}
+
+.js .site-nav.is-open {
+  display: block;
+}
+
+.site-nav ul {
+  padding: var(--space-2) 0 var(--space-3);
+}
+
+.site-nav li + li {
+  border-top: var(--line);
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: var(--fs-h2);
+  text-decoration: none;
+}
+
+/* The page you are on is marked with an underline */
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Desktop: the links sit in one row, no menu button */
+@media (min-width: 768px) {
+  .menu-button {
+    display: none;
+  }
+
+  .site-nav,
+  .js .site-nav {
+    display: block;
+    width: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-4);
+    padding: 0;
+  }
+
+  .site-nav li + li {
+    border-top: 0;
+  }
+
+  .site-nav a {
+    min-height: var(--tap-min);
+    font-size: var(--fs-ui);
+  }
+}
+
+
+/* ---------- 5. Sections and headings ---------- */
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+/* Section start: 2px white rule above the title */
+.section-title {
+  padding-top: var(--space-3);
+  border-top: var(--line-section);
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.section-title + * {
+  margin-top: var(--space-4);
+}
+
+/* Text column: lines of about 65 characters */
+.text {
+  max-width: 65ch;
+}
+
+.text p + p {
+  margin-top: var(--space-3);
+}
+
+.text .source {
+  margin-top: var(--space-3);
+}
+
+
+/* ---------- 6. Buttons ---------- */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--button-height);
+  padding: 0 20px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  font: 700 var(--fs-ui) / 1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Primary: always the opposite of the surface it sits on */
+.button--primary {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--night);
+}
+
+.button--primary:hover {
+  background: var(--grey);
+  border-color: var(--grey);
+  color: var(--night);
+}
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--grey);
+  color: var(--white);
+}
+
+.button--secondary:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--night);
+}
+
+
+/* ---------- 7. Front page ---------- */
+
+.intro {
+  padding-top: var(--space-5);
+}
+
+.intro-title {
+  margin-top: var(--space-3);
+  font-size: var(--fs-display);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+
+.intro-text {
+  margin-top: var(--space-4);
+}
+
+/* Place list: a plain ruled list like the Berghain programme */
+.place-list {
+  border-top: var(--line);
+}
+
+.place-list li {
+  border-bottom: var(--line);
+}
+
+/* The whole row is one link.
+   Phone: number on top, then the text with the photo next to it. */
+.place-row {
+  display: grid;
+  grid-template-columns: 1fr 112px;
+  grid-template-areas:
+    "number number"
+    "text   photo";
+  gap: var(--space-1) var(--space-3);
+  padding: 20px 0;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.place-row:hover {
+  background: var(--panel);
+  color: var(--white);
+}
+
+.place-row-number {
+  grid-area: number;
+  font: 500 var(--fs-data) / 1.4 var(--font-mono);
+  color: var(--grey);
+}
+
+.place-row-text {
+  grid-area: text;
+}
+
+.place-row-name {
+  display: block;
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.12;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.place-row-line {
+  display: block;
+  margin-top: var(--space-2);
+}
+
+.place-row-data {
+  display: block;
+  margin-top: var(--space-2);
+  font: 400 var(--fs-small) / 1.5 var(--font-mono);
+  color: var(--grey);
+}
+
+.place-row img {
+  grid-area: photo;
+  width: 112px;
+  height: 84px;
+  object-fit: cover;
+}
+
+/* The arrow is only shown on bigger screens */
+.place-row .icon {
+  display: none;
+}
+
+/* Desktop: number, text, photo and arrow in one row */
+@media (min-width: 768px) {
+  .place-row {
+    grid-template-columns: 48px 1fr 200px 32px;
+    grid-template-areas: "number text photo arrow";
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .place-row-number {
+    padding-top: 10px;
+  }
+
+  .place-row img {
+    width: 200px;
+    height: 150px;
+  }
+
+  .place-row .icon {
+    grid-area: arrow;
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* "Why now" block on the front page */
+.why-now {
+  padding: var(--space-4);
+  background: var(--panel);
+}
+
+/* Map */
+.map {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.map img {
+  width: 100%;
+}
+
+.map-list li {
+  padding: var(--space-3) 0;
+  border-top: var(--line);
+}
+
+.map-list li:last-child {
+  border-bottom: var(--line);
+}
+
+.map-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+@media (min-width: 768px) {
+  .map {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .map-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+
+/* ---------- 8. Event list (On this week) ---------- */
+
+.event-list {
+  border-top: var(--line);
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-3);
+  padding: 18px 0;
+  border-bottom: var(--line);
+}
+
+.event-day {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--grey);
+}
+
+.event-date {
+  display: block;
+  font: 500 var(--fs-data) / 1.5 var(--font-mono);
+}
+
+/* "Today" tag: one of the three uses of the green accent */
+.tag-today {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 1px 6px;
+  background: var(--green);
+  color: var(--night);
+  font: 500 var(--fs-label) / 1.4 var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+
+.event-title {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.event-place {
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
+}
+
+.event-price {
+  margin-top: var(--space-1);
+  font: 400 var(--fs-small) / 1.5 var(--font-mono);
+  color: var(--grey);
+}
+
+.programme-links {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.programme-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+}
+
+@media (min-width: 768px) {
+  .event {
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-4);
+  }
+}
+
+
+/* ---------- 9. Place page: top part ---------- */
+
+/* Hero photo: full width on the phone */
+.hero img {
+  width: 100%;
+  aspect-ratio: 390 / 440;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+.credit {
+  margin-top: var(--space-2);
+  font: 400 var(--fs-credit) / 1.5 var(--font-mono);
+  color: var(--grey);
+}
+
+.hero .credit {
+  padding: 0 var(--margin);
+}
+
+/* Photos of buildings and streets are black and white,
+   so colour always means "this is what it looks like inside" */
+.photo--context {
+  filter: grayscale(1);
+}
+
+.place-intro {
+  padding: var(--space-4) 0 28px;
+}
+
+.place-title {
+  margin-top: 10px;
+  font-size: var(--fs-display);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.place-line {
+  margin-top: 10px;
+  max-width: 40ch;
+}
+
+.byline {
+  margin-top: 10px;
+  font: 400 var(--fs-label) / 1.5 var(--font-mono);
+  color: var(--grey);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--margin) 0;
+  }
+
+  .hero img {
+    aspect-ratio: 16 / 7;
+  }
+
+  .hero .credit {
+    padding: 0;
+  }
+}
+
+/* Desktop: intro on the left, Before you go on the right */
+@media (min-width: 1024px) {
+  .place-top {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-6);
+    align-items: start;
+    padding-top: var(--space-5);
+  }
+
+  .place-intro {
+    padding-top: 0;
+  }
+}
+
+
+/* ---------- 10. Before you go (the only white block) ---------- */
+
+.surface-light {
+  background: var(--white);
+  color: var(--night);
+}
+
+.surface-light .label,
+.surface-light .credit,
+.surface-light .small {
+  color: var(--ink-grey);
+}
+
+.surface-light a:hover {
+  background: var(--night);
+  color: var(--white);
+}
+
+.surface-light :focus-visible {
+  outline-color: var(--night);
+}
+
+/* Inside the white block the primary button turns black */
+.surface-light .button--primary {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--white);
+}
+
+.surface-light .button--primary:hover {
+  background: var(--ink-grey);
+  border-color: var(--ink-grey);
+  color: var(--white);
+}
+
+.surface-light .button--secondary {
+  border-color: var(--night);
+  color: var(--night);
+}
+
+.surface-light .button--secondary:hover {
+  background: var(--night);
+  color: var(--white);
+}
+
+.before-you-go {
+  /* Full width on the phone: cancel the side margin of .wrap */
+  margin: 0 calc(var(--margin) * -1);
+  padding: var(--space-4) var(--margin);
+}
+
+.before-you-go h2 {
+  font-size: var(--fs-h1);
+  line-height: 1.12;
+}
+
+.before-you-go .last-checked {
+  margin-top: 6px;
+  font: 400 var(--fs-label) / 1.4 var(--font-mono);
+  color: var(--ink-grey);
+}
+
+/* Label and value rows */
+.facts {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--night);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--night);
+  font-size: var(--fs-ui);
+  line-height: 25px;
+}
+
+.fact dt {
+  font: 500 12px / 25px var(--font-mono);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--ink-grey);
+}
+
+/* The price row is filled black, like the one filled row on RA */
+.fact--price {
+  grid-template-columns: 92px 1fr;
+  padding: 14px 12px;
+  background: var(--night);
+  color: var(--white);
+}
+
+.fact--price dt {
+  color: var(--grey);
+}
+
+.fact--price strong {
+  display: block;
+  font-size: 19px;
+}
+
+.fact--price :focus-visible {
+  outline-color: var(--green);
+}
+
+.fact img {
+  margin-top: var(--space-2);
+}
+
+.fact .credit {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Instagram link: padding makes it at least 48px tall to tap */
+.fact--instagram a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+.before-you-go .actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* "Link copied" message after Share */
+.share-status {
+  min-height: 22px;
+  margin-top: var(--space-2);
+  font: 500 var(--fs-label) / 1.6 var(--font-mono);
+}
+
+@media (min-width: 768px) {
+  .before-you-go {
+    margin: 0;
+    padding: var(--space-5);
+  }
+
+  .before-you-go .actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ---------- 11. Getting home (dark panel) ---------- */
+
+.getting-home {
+  margin: var(--section-gap) calc(var(--margin) * -1) 0;
+  padding: 28px var(--margin);
+  background: var(--panel);
+}
+
+.getting-home h2 {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+
+.night-lines {
+  margin-top: var(--space-3);
+  border-bottom: var(--line);
+}
+
+.night-line {
+  padding: 14px 0;
+  border-top: var(--line);
+}
+
+.night-line-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* Night line number: green badge (accent use 2 of 3) */
+.line-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  background: var(--green);
+  color: var(--night);
+  font: 500 var(--fs-small) / 1.3 var(--font-mono);
+}
+
+.night-line-times {
+  margin-top: var(--space-2);
+  font: 400 var(--fs-data) / 1.5 var(--font-mono);
+  word-spacing: 0.2em;
+}
+
+.getting-home .note {
+  margin-top: 14px;
+}
+
+/* "Where do you live?" form */
+.home-form {
+  margin-top: var(--space-4);
+}
+
+.home-form label {
+  display: block;
+  font-weight: 700;
+}
+
+.home-form input {
+  display: block;
+  width: 100%;
+  min-height: var(--button-height);
+  margin: var(--space-2) 0 12px;
+  padding: 0 14px;
+  border: 2px solid var(--grey);
+  border-radius: 0;
+  background: var(--night);
+  color: var(--white);
+  font: 400 var(--fs-body) var(--font-sans);
+}
+
+.home-form input::placeholder {
+  color: var(--grey);
+}
+
+.getting-home .external-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  margin-top: var(--space-3);
+}
+
+.getting-home .tip {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--line);
+}
+
+.getting-home .credit {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .getting-home {
+    margin-left: 0;
+    margin-right: 0;
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .getting-home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .home-form {
+    margin-top: 0;
+  }
+}
+
+
+/* ---------- 12. Building guide (Nová Cvernovka) ---------- */
+
+.building-guide {
+  border-top: var(--line);
+}
+
+.building-guide > li {
+  display: grid;
+  gap: var(--space-2);
+  padding: 20px 0;
+  border-bottom: var(--line);
+}
+
+.building-guide ul {
+  list-style: square;
+  padding-left: 1.2em;
+}
+
+.building-guide + p {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .building-guide > li {
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-4);
+  }
+}
+
+
+/* ---------- 13. Photos ---------- */
+
+.photo-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.photo-grid img {
+  width: 100%;
+}
+
+/* On the phone photos go edge to edge */
+.photo-grid figure {
+  margin: 0 calc(var(--margin) * -1);
+}
+
+.photo-grid .credit {
+  padding: 0 var(--margin);
+}
+
+@media (min-width: 768px) {
+  /* Keep photos at a sensible size on big screens */
+  .photo-grid figure {
+    max-width: 800px;
+    margin: 0;
+  }
+
+  .photo-grid .credit {
+    padding: 0;
+  }
+}
+
+
+/* ---------- 14. Next hidden place ---------- */
+
+.next-place {
+  /* Full width on the phone: cancel the side margin of .wrap */
+  margin: var(--section-gap) calc(var(--margin) * -1) 0;
+}
+
+/* The whole block is one link */
+.next-place a {
+  display: grid;
+  grid-template-columns: 1fr 28px;
+  gap: 12px;
+  align-items: center;
+  padding: var(--space-4) var(--margin);
+  border-top: var(--line-next);
+  background: var(--panel);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.next-place a:hover {
+  background: var(--white);
+  color: var(--night);
+}
+
+.next-place-name {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.next-place-line {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-data);
+}
+
+.next-place img {
+  display: none;
+}
+
+.next-place .icon {
+  width: 28px;
+  height: 28px;
+}
+
+@media (min-width: 768px) {
+  .next-place {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .next-place a {
+    grid-template-columns: 1fr 160px 28px;
+    gap: var(--space-4);
+    padding: 28px var(--space-4);
+  }
+
+  .next-place img {
+    display: block;
+    width: 160px;
+    height: 120px;
+    object-fit: cover;
+  }
+
+  .next-place-name {
+    font-size: var(--fs-h1);
+  }
+}
+
+
+/* ---------- 15. About page ---------- */
+
+.reference-list li {
+  padding: 12px 0;
+  border-top: var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.reference-list a {
+  font-weight: 400;
+}
+
+
+/* ---------- 16. Footer ---------- */
+
+.site-footer {
+  margin-top: var(--section-gap);
+  padding: var(--space-6) 0 var(--space-5);
+  border-top: var(--line);
+}
+
+.footer-places {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.footer-places h2 {
+  font-size: var(--fs-ui);
+}
+
+.footer-places .data {
+  margin-top: var(--space-1);
+  color: var(--grey);
+  font-size: var(--fs-small);
+}
+
+.footer-places a,
+.footer-about-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: var(--fs-small);
+}
+
+.footer-about {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--line);
+}
+
+@media (min-width: 768px) {
+  .footer-places {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Grey labels would be too light on the white hover background */
+.next-place a:hover .label {
+  color: var(--ink-grey);
+}
