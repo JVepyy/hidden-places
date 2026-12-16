@@ -12,11 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Sets the js class before the page shows, so the menu does not flash open -->
+  <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Header: logo and menu -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html">
@@ -37,15 +40,19 @@
 
   <main id="main" class="wrap">
 
+    <!-- Intro: who made the site and when the facts were checked -->
     <section class="intro" aria-labelledby="about-title">
-      <p class="label">About</p>
-      <h1 class="intro-title" id="about-title">Who made this and how</h1>
-      <div class="intro-text text">
-        <p>Hidden Places Bratislava is my exam project in the 1st semester of Multimedia Design at Business Academy Aarhus, December 2026. I am Juraj. It is a student project, not the official site of Kácečko, A4 or Nová Cvernovka.</p>
-        <p><strong>Last checked:</strong> the practical facts on 11 Dec 2026, the events and night bus times on 12 Dec 2026. Prices, opening hours and timetables change, so check the official programme before you go.</p>
+      <div class="intro-main">
+        <p class="label">About</p>
+        <h1 class="intro-title" id="about-title">Who made this and how</h1>
+        <div class="intro-text text">
+          <p>Hidden Places Bratislava is my exam project in the 1st semester of Multimedia Design at Business Academy Aarhus, December 2026. I am Juraj. It is a student project, not the official site of Kácečko, A4 or Nová Cvernovka.</p>
+          <p><strong>Last checked:</strong> the practical facts on 11 Dec 2026, the events and night bus times on 12 Dec 2026. Prices, opening hours and timetables change, so check the official programme before you go.</p>
+        </div>
       </div>
     </section>
 
+    <!-- Method: interviews, visits and the user test -->
     <section class="section" aria-labelledby="how-title">
       <h2 class="section-title" id="how-title">How the facts were collected</h2>
       <div class="text">
@@ -56,6 +63,7 @@
       </div>
     </section>
 
+    <!-- Photo, map, font and icon credits -->
     <section class="section" aria-labelledby="photos-title">
       <h2 class="section-title" id="photos-title">Photo credits</h2>
       <ul class="reference-list">
@@ -69,6 +77,7 @@
       </ul>
     </section>
 
+    <!-- Sources, Harvard style -->
     <section class="section" aria-labelledby="sources-title">
       <h2 class="section-title" id="sources-title">Sources</h2>
       <p class="small">Harvard style. Websites accessed between 2 and 12 December 2026.</p>
@@ -98,6 +107,7 @@
 
   </main>
 
+  <!-- Footer: address and Instagram of each place -->
   <footer class="site-footer">
     <div class="wrap">
       <ul class="footer-places">

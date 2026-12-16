@@ -1,11 +1,11 @@
-// Hidden Places Bratislava: menu, share, way home and today tag
+// Hidden Places Bratislava: menu, share, way home and event date tags
 
-// Without JS the menu stays open, so it still works
+// Backup for the same line in each page head. Without JS the menu stays open
 document.documentElement.classList.add("js");
 
 const menuButton = document.querySelector(".menu-button");
 const siteNav = document.querySelector(".site-nav");
-
+// Opens or closes the phone menu and changes the button text to match
 function setMenu(isOpen) {
   siteNav.classList.toggle("is-open", isOpen);
   menuButton.setAttribute("aria-expanded", isOpen);
@@ -26,12 +26,12 @@ if (menuButton && siteNav) {
 }
 
 // Phone share menu if there is one, otherwise copy the link
-function shareSomething(title, text, url, statusBox) {
+function shareSomething(title, text, url, statusBox, copyOnly) {
   statusBox.textContent = "";
-
-  if (navigator.share) {
-    navigator.share({ title: title, text: text, url: url }).catch(function () {
-      // closing the share menu is not an error
+  if (navigator.share && !copyOnly) {
+    navigator.share({ title: title, text: text, url: url }).catch(function (error) {
+      // closing the share menu is not an error, anything else copies the link instead
+      if (error.name !== "AbortError") shareSomething(title, text, url, statusBox, true);
     });
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(text + "\n" + url).then(function () {
@@ -43,16 +43,16 @@ function shareSomething(title, text, url, statusBox) {
     statusBox.textContent = "Copy this link: " + url;
   }
 }
-
+// Share button on a place page: shares the page with the place name
 const shareButton = document.querySelector(".share-button");
 const shareStatus = document.querySelector(".before-you-go .share-status");
 
 if (shareButton) {
   shareButton.addEventListener("click", function () {
-    shareSomething(document.title, "Look at this place in Bratislava", window.location.href, shareStatus);
+    shareSomething(document.title, "Look at " + document.querySelector("h1").textContent.trim() + ", a hidden place in Bratislava", window.location.href, shareStatus);
   });
 }
-
+// Share button on each event: shares that one event with a link to it
 const eventShareButtons = document.querySelectorAll(".event-share");
 
 eventShareButtons.forEach(function (button) {
@@ -74,20 +74,33 @@ eventShareButtons.forEach(function (button) {
   });
 });
 
+// "Where do you live?" form: checks the field, then Google Maps opens
 const homeForm = document.querySelector(".home-form");
 
 if (homeForm) {
-  homeForm.addEventListener("submit", function () {
+  homeForm.addEventListener("submit", function (event) {
     const homeInput = homeForm.querySelector("input[name='destination']");
+    const homeStatus = homeForm.querySelector(".home-status");
     const home = homeInput.value.trim();
 
+    // "required" lets only spaces through, so stop that here
+    if (home === "") {
+      event.preventDefault();
+      homeStatus.textContent = "Type your part of town or your street first.";
+      homeInput.focus();
+      return;
+    }
+
+    homeStatus.textContent = "";
+
     // so Google Maps does not pick a street in another town
-    if (home !== "" && !home.toLowerCase().includes("bratislava")) {
+    if (!home.toLowerCase().includes("bratislava")) {
       homeInput.value = home + ", Bratislava";
     }
   });
 }
 
+// Marks events as Today or Past, because the event list is written by hand
 function addTodayTags() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -96,11 +109,32 @@ function addTodayTags() {
 
   document.querySelectorAll(".event time").forEach(function (timeTag) {
     // datetime is "2026-12-14T18:00", the first 10 letters are the date
-    if (timeTag.getAttribute("datetime").slice(0, 10) === today) {
-      const tag = document.createElement("span");
+    const day = timeTag.getAttribute("datetime").slice(0, 10);
+    const tag = document.createElement("span");
+
+    if (day === today) {
       tag.className = "tag-today";
       tag.textContent = "Today";
       timeTag.after(tag);
+    } else if (day < today) {
+      // dates written as year-month-day can be compared like words
+      tag.className = "tag-past";
+      tag.textContent = "Past";
+      timeTag.after(tag);
+      timeTag.closest(".event").classList.add("is-past");
+    }
+  });
+
+  // if a whole list is over, say so above it
+  document.querySelectorAll(".event-list").forEach(function (list) {
+    const events = list.querySelectorAll(".event");
+    const pastEvents = list.querySelectorAll(".event.is-past");
+
+    if (events.length > 0 && events.length === pastEvents.length) {
+      const note = document.createElement("p");
+      note.className = "past-note";
+      note.textContent = "These events have passed. See each place's programme for what is on now.";
+      list.before(note);
     }
   });
 }

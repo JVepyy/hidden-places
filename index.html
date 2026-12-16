@@ -12,11 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Sets the js class before the page shows, so the menu does not flash open -->
+  <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Header: logo and menu -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html" aria-current="page">
@@ -37,6 +40,7 @@
 
   <main id="main" class="wrap">
 
+    <!-- Intro with the main photo -->
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-main">
         <p class="label">3 independent places · Bratislava</p>
@@ -53,6 +57,7 @@
       </figure>
     </section>
 
+    <!-- The three places, each row links to its page -->
     <section class="section" aria-labelledby="places-title">
       <h2 class="section-title" id="places-title">The places</h2>
       <ol class="place-list">
@@ -95,6 +100,7 @@
       </ol>
     </section>
 
+    <!-- Why go now -->
     <section class="section" aria-labelledby="why-title">
       <div class="why-now text">
         <h2 class="label" id="why-title">Why go now</h2>
@@ -103,6 +109,7 @@
       </div>
     </section>
 
+    <!-- Events this week from all three places -->
     <section class="section" aria-labelledby="week-title">
       <h2 class="section-title" id="week-title">On this week</h2>
       <p class="small">14 to 19 December 2026. Every event from the three places, from the official programmes, checked on 12 Dec 2026. Tap an event for the details, or share it with your friends.</p>
@@ -278,7 +285,7 @@
             <p class="event-price">Free before 23:00, then about €10</p>
             <div class="event-actions">
               <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-              <button class="event-share" type="button">Share<span class="visually-hidden"> Party with Daniu & Maiklknight</span></button>
+              <button class="event-share" type="button">Share<span class="visually-hidden"> Party with Daniu &amp; Maiklknight</span></button>
             </div>
             <p class="share-status" aria-live="polite"></p>
           </div>
@@ -373,6 +380,7 @@
 
   </main>
 
+  <!-- Footer: address and Instagram of each place -->
   <footer class="site-footer">
     <div class="wrap">
       <ul class="footer-places">

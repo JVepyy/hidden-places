@@ -12,11 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+  <!-- Sets the js class before the page shows, so the menu does not flash open -->
+  <script>document.documentElement.classList.add("js");</script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Header: logo and menu -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="logo" href="index.html">
@@ -37,6 +40,7 @@
 
   <main id="main">
 
+    <!-- Hero photo -->
     <figure class="hero">
       <img src="img/kacecko-hero.jpg" width="1600" height="1200"
         alt="The DJ booth at Kácečko next to wooden stairs lit in green, with a round blue light in the ceiling.">
@@ -44,6 +48,7 @@
     </figure>
 
     <div class="wrap">
+      <!-- Name, then the facts you need before you go -->
       <div class="place-top">
 
         <div class="place-intro">
@@ -103,6 +108,7 @@
         </section>
       </div>
 
+      <!-- Getting home: night buses and the route form -->
       <section class="getting-home" aria-labelledby="home-title">
         <div class="getting-home-grid">
           <div>
@@ -159,7 +165,7 @@
               <input type="hidden" name="origin" value="48.14545,17.11461">
               <label for="home">Where do you live?</label>
               <p class="small" id="home-hint">Type your part of town or your street. Google Maps shows the way home by bus and tram.</p>
-              <input id="home" name="destination" type="text" list="home-areas" required autocomplete="off" aria-describedby="home-hint" placeholder="For example Mlynská dolina">
+              <input id="home" name="destination" type="text" list="home-areas" required autocomplete="address-line1" aria-describedby="home-hint" placeholder="For example Mlynská dolina">
               <datalist id="home-areas">
                 <option value="Mlynská dolina">
                 <option value="Petržalka">
@@ -175,6 +181,7 @@
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
                 Plan my way home
               </button>
+              <p class="home-status" aria-live="polite"></p>
             </form>
             <a class="external-link" href="https://search.idsbk.sk/index.html?language=en">IDS BK journey planner<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
             <p class="tip small">Night tip: wait at a main, well lit stop, and tell a friend which bus you take. Backup: Bolt or a taxi.</p>
@@ -212,6 +219,7 @@
         </div>
       </section>
 
+      <!-- Events this week, from the official programme -->
       <section class="section" aria-labelledby="week-title">
         <h2 class="section-title" id="week-title">On this week</h2>
         <p class="small">14 to 19 December 2026. From the Kácečko programme, checked on 12 Dec 2026.</p>
@@ -291,7 +299,7 @@
               <p class="event-price">Free before 23:00, then about €10</p>
               <div class="event-actions">
                 <a class="event-details" href="https://www.kacecko.sk/">Details on kacecko.sk<svg class="icon icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-                <button class="event-share" type="button">Share<span class="visually-hidden"> Party with Daniu & Maiklknight</span></button>
+                <button class="event-share" type="button">Share<span class="visually-hidden"> Party with Daniu &amp; Maiklknight</span></button>
               </div>
               <p class="share-status" aria-live="polite"></p>
             </div>
@@ -318,6 +326,7 @@
         </div>
       </section>
 
+      <!-- Link to the next place -->
       <nav class="next-place" aria-label="Next hidden place">
         <a href="a4.html">
           <span>
@@ -332,6 +341,7 @@
     </div>
   </main>
 
+  <!-- Footer: address and Instagram of each place -->
   <footer class="site-footer">
     <div class="wrap">
       <ul class="footer-places">
