@@ -4,6 +4,10 @@ A small English website about three alternative culture places in Bratislava: KÃ
 
 1st semester exam project, Multimedia Design, Business Academy Aarhus. Not the official site of any of the places.
 
+Live site: https://jvepyy.github.io/hidden-places/
+Repository: https://github.com/JVepyy/hidden-places
+Photo credits and sources: see `about.html`.
+
 ## Files
 
 ```

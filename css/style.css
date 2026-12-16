@@ -1,59 +1,45 @@
-/* =========================================================
-   Hidden Places Bratislava: one shared stylesheet
-   Based on docs/style-guide.md (style tile v2).
-   Phone first: the base styles are for a 390 px phone.
-   Bigger screens are added with min-width media queries.
-   ========================================================= */
+/* Hidden Places Bratislava, main stylesheet */
 
-
-/* ---------- 1. Design tokens (from the style guide) ---------- */
-
+/* Colours, type and spacing */
 :root {
-  /* colour */
   --night: #0F0F0F;
   --panel: #1C1C1C;
   --rule: #3D3D3D;
   --grey: #9E9E9E;
   --white: #F2F2F2;
   --ink-grey: #595959;
-  --green: #8EDC9B; /* accent: Today, night lines, focus only */
+  --green: #8EDC9B;
 
-  /* type */
   --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
-  --fs-display: 3rem;      /* 48px, desktop 88px */
-  --fs-h1: 2rem;           /* 32px, desktop 48px */
-  --fs-h2: 1.5rem;         /* 24px, desktop 32px */
-  --fs-body: 1.125rem;     /* 18px */
-  --fs-ui: 1.0625rem;      /* 17px */
-  --fs-data: 1rem;         /* 16px */
-  --fs-small: 0.9375rem;   /* 15px */
-  --fs-label: 0.8125rem;   /* 13px, uppercase */
-  --fs-credit: 0.75rem;    /* 12px, photo credits */
+  --fs-display: 3rem;
+  --fs-h1: 2rem;
+  --fs-h2: 1.5rem;
+  --fs-body: 1.125rem;
+  --fs-ui: 1.0625rem;
+  --fs-data: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.8125rem;
+  --fs-credit: 0.75rem;
   --ls-label: 0.06em;
 
-  /* spacing, 8 point system */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
   --space-6: 48px;
-  --space-7: 64px;
   --space-8: 96px;
 
-  /* lines */
   --line: 1px solid var(--rule);
   --line-section: 2px solid var(--white);
   --line-next: 4px solid var(--white);
 
-  /* layout */
   --max-width: 1200px;
-  --margin: 16px;           /* side margin on the phone */
+  --margin: 16px;
   --section-gap: var(--space-6);
 
-  /* accessibility */
   --tap-min: 44px;
   --button-height: 52px;
 }
@@ -69,9 +55,7 @@
   }
 }
 
-
-/* ---------- 2. Base ---------- */
-
+/* Base */
 *,
 *::before,
 *::after {
@@ -119,7 +103,7 @@ h3 {
   font-weight: 700;
 }
 
-/* Links: always underlined, so colour is never the only sign */
+/* Underline so colour is not the only sign */
 a {
   color: inherit;
   font-weight: 700;
@@ -132,13 +116,12 @@ a:hover {
   color: var(--night);
 }
 
-/* Keyboard focus: green ring on the dark page */
 :focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;
 }
 
-/* Respect people who turn off animations */
+/* No smooth scroll or motion if the user asks */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -152,17 +135,12 @@ a:hover {
   }
 }
 
-
-/* ---------- 3. Small helpers ---------- */
-
-/* Centred content column with side margins */
 .wrap {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--margin);
 }
 
-/* Small monospace label, like the labels on Resident Advisor */
 .label {
   font: 500 var(--fs-label) / 1.4 var(--font-mono);
   letter-spacing: var(--ls-label);
@@ -170,7 +148,6 @@ a:hover {
   color: var(--grey);
 }
 
-/* Monospace data: times, addresses, stops */
 .data {
   font: 400 var(--fs-data) / 1.5 var(--font-mono);
 }
@@ -181,17 +158,18 @@ a:hover {
   color: var(--grey);
 }
 
-/* Hidden on screen, but read by screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
-/* Icons are inline SVG and take the text colour */
 .icon {
   flex-shrink: 0;
   width: 20px;
@@ -210,7 +188,6 @@ a:hover {
   margin-left: 2px;
 }
 
-/* Skip link: shown when it gets keyboard focus */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -225,9 +202,7 @@ a:hover {
   top: var(--space-2);
 }
 
-
-/* ---------- 4. Header and navigation ---------- */
-
+/* Header */
 .site-header {
   border-bottom: var(--line);
 }
@@ -240,7 +215,6 @@ a:hover {
   min-height: 64px;
 }
 
-/* Word mark: "Hidden Places" with "BRATISLAVA" under it */
 .logo {
   display: flex;
   flex-direction: column;
@@ -287,7 +261,6 @@ a:hover {
   width: 100%;
 }
 
-/* When JavaScript runs, the menu is closed until the button is pressed */
 .js .site-nav {
   display: none;
 }
@@ -312,13 +285,11 @@ a:hover {
   text-decoration: none;
 }
 
-/* The page you are on is marked with an underline */
 .site-nav a[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
-/* Desktop: the links sit in one row, no menu button */
 @media (min-width: 768px) {
   .menu-button {
     display: none;
@@ -346,14 +317,10 @@ a:hover {
   }
 }
 
-
-/* ---------- 5. Sections and headings ---------- */
-
 .section {
   margin-top: var(--section-gap);
 }
 
-/* Section start: 2px white rule above the title */
 .section-title {
   padding-top: var(--space-3);
   border-top: var(--line-section);
@@ -365,7 +332,6 @@ a:hover {
   margin-top: var(--space-4);
 }
 
-/* Text column: lines of about 65 characters */
 .text {
   max-width: 65ch;
 }
@@ -378,9 +344,7 @@ a:hover {
   margin-top: var(--space-3);
 }
 
-
-/* ---------- 6. Buttons ---------- */
-
+/* Buttons */
 .button {
   display: flex;
   align-items: center;
@@ -396,7 +360,6 @@ a:hover {
   cursor: pointer;
 }
 
-/* Primary: always the opposite of the surface it sits on */
 .button--primary {
   background: var(--white);
   border-color: var(--white);
@@ -421,9 +384,7 @@ a:hover {
   color: var(--night);
 }
 
-
-/* ---------- 7. Front page ---------- */
-
+/* Front page */
 .intro {
   padding-top: var(--space-5);
 }
@@ -440,7 +401,6 @@ a:hover {
   margin-top: var(--space-4);
 }
 
-/* Photo in the intro: a wide strip on the phone */
 .intro-photo {
   margin-top: var(--space-5);
 }
@@ -451,7 +411,6 @@ a:hover {
   object-fit: cover;
 }
 
-/* Desktop: text on the left, photo on the right, so the hero fills the width */
 @media (min-width: 1024px) {
   .intro {
     display: grid;
@@ -470,7 +429,6 @@ a:hover {
   }
 }
 
-/* Place list: a plain ruled list like the Berghain programme */
 .place-list {
   border-top: var(--line);
 }
@@ -479,8 +437,6 @@ a:hover {
   border-bottom: var(--line);
 }
 
-/* The whole row is one link.
-   Phone: number on top, then the text with the photo next to it. */
 .place-row {
   display: grid;
   grid-template-columns: 1fr 112px;
@@ -537,12 +493,10 @@ a:hover {
   object-fit: cover;
 }
 
-/* The arrow is only shown on bigger screens */
 .place-row .icon {
   display: none;
 }
 
-/* Desktop: number, text, photo and arrow in one row */
 @media (min-width: 768px) {
   .place-row {
     grid-template-columns: 48px 1fr 200px 32px;
@@ -568,13 +522,11 @@ a:hover {
   }
 }
 
-/* "Why now" block on the front page */
 .why-now {
   padding: var(--space-4);
   background: var(--panel);
 }
 
-/* Map */
 .map {
   display: grid;
   gap: var(--space-4);
@@ -611,9 +563,7 @@ a:hover {
   }
 }
 
-
-/* ---------- 8. Event list (On this week) ---------- */
-
+/* Events */
 .event-list {
   border-top: var(--line);
 }
@@ -624,6 +574,7 @@ a:hover {
   gap: var(--space-3);
   padding: 18px 0;
   border-bottom: var(--line);
+  scroll-margin-top: var(--space-4);
 }
 
 .event-day {
@@ -637,7 +588,6 @@ a:hover {
   font: 500 var(--fs-data) / 1.5 var(--font-mono);
 }
 
-/* "Today" tag: one of the three uses of the green accent */
 .tag-today {
   display: inline-block;
   margin-top: var(--space-1);
@@ -665,7 +615,6 @@ a:hover {
   color: var(--grey);
 }
 
-/* "Details on a4.sk" link and Share button under each event */
 .event-actions {
   display: flex;
   flex-wrap: wrap;
@@ -674,7 +623,7 @@ a:hover {
   margin-top: var(--space-1);
 }
 
-/* Padding makes the link 44px tall to tap; nowrap keeps the arrow next to the text */
+/* Padding makes the link 44px tall to tap */
 .event-details {
   display: inline-block;
   padding: 12px 0;
@@ -682,7 +631,6 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Small outlined button, at least 44px tall so it is easy to tap */
 .event-share {
   min-height: var(--tap-min);
   padding: 0 12px;
@@ -697,11 +645,6 @@ a:hover {
 .event-share:hover {
   background: var(--white);
   color: var(--night);
-}
-
-/* The event row a shared link jumps to (page.html#fjord) gets a panel colour */
-.event {
-  scroll-margin-top: var(--space-4);
 }
 
 .event:target {
@@ -734,10 +677,7 @@ a:hover {
   }
 }
 
-
-/* ---------- 9. Place page: top part ---------- */
-
-/* Hero photo: full width on the phone */
+/* Place page */
 .hero img {
   width: 100%;
   aspect-ratio: 390 / 440;
@@ -754,9 +694,6 @@ a:hover {
 .hero .credit {
   padding: 0 var(--margin);
 }
-
-/* All photos are shown in colour. In the first version the building
-   photos were black and white, but testers found the pages too grey. */
 
 .place-intro {
   padding: var(--space-4) 0 28px;
@@ -796,7 +733,6 @@ a:hover {
   }
 }
 
-/* Desktop: intro on the left, Before you go on the right */
 @media (min-width: 1024px) {
   .place-top {
     display: grid;
@@ -811,9 +747,7 @@ a:hover {
   }
 }
 
-
-/* ---------- 10. Before you go (the only white block) ---------- */
-
+/* Before you go */
 .surface-light {
   background: var(--white);
   color: var(--night);
@@ -834,7 +768,6 @@ a:hover {
   outline-color: var(--night);
 }
 
-/* Inside the white block the primary button turns black */
 .surface-light .button--primary {
   background: var(--night);
   border-color: var(--night);
@@ -857,8 +790,8 @@ a:hover {
   color: var(--white);
 }
 
+/* Full width on the phone */
 .before-you-go {
-  /* Full width on the phone: cancel the side margin of .wrap */
   margin: 0 calc(var(--margin) * -1);
   padding: var(--space-4) var(--margin);
 }
@@ -874,7 +807,6 @@ a:hover {
   color: var(--ink-grey);
 }
 
-/* Label and value rows */
 .facts {
   margin-top: 20px;
   border-bottom: 1px solid var(--night);
@@ -897,7 +829,6 @@ a:hover {
   color: var(--ink-grey);
 }
 
-/* The price row is filled black, like the one filled row on RA */
 .fact--price {
   grid-template-columns: 92px 1fr;
   padding: 14px 12px;
@@ -928,7 +859,6 @@ a:hover {
   line-height: 1.5;
 }
 
-/* Instagram link: padding makes it at least 48px tall to tap */
 .fact--instagram a {
   display: inline-block;
   padding: 12px 0;
@@ -940,7 +870,6 @@ a:hover {
   margin-top: 20px;
 }
 
-/* "Link copied" message after Share */
 .share-status {
   min-height: 22px;
   margin-top: var(--space-2);
@@ -958,9 +887,7 @@ a:hover {
   }
 }
 
-
-/* ---------- 11. Getting home (dark panel) ---------- */
-
+/* Getting home */
 .getting-home {
   margin: var(--section-gap) calc(var(--margin) * -1) 0;
   padding: 28px var(--margin);
@@ -992,7 +919,6 @@ a:hover {
   line-height: 24px;
 }
 
-/* Night line number: green badge (accent use 2 of 3) */
 .line-badge {
   flex-shrink: 0;
   padding: 3px 8px;
@@ -1007,14 +933,12 @@ a:hover {
   word-spacing: 0.2em;
 }
 
-/* Which way the bus goes, above its times (Kácečko has one line, two directions) */
 .night-line-direction {
   margin-top: 12px;
   font-size: var(--fs-small);
   color: var(--grey);
 }
 
-/* "Night lines to student areas": a ruled list, area name on top */
 .area-lines-title {
   margin-top: var(--space-5);
   font-size: var(--fs-ui);
@@ -1039,7 +963,6 @@ a:hover {
   color: var(--grey);
 }
 
-/* Badges inside a sentence: a bit smaller than in the departures list */
 .area-lines .line-badge {
   padding: 1px 6px;
   font-size: var(--fs-label);
@@ -1049,7 +972,6 @@ a:hover {
   margin-top: 14px;
 }
 
-/* "Where do you live?" form */
 .home-form {
   margin-top: var(--space-4);
 }
@@ -1113,9 +1035,6 @@ a:hover {
   }
 }
 
-
-/* ---------- 12. Building guide (Nová Cvernovka) ---------- */
-
 .building-guide {
   border-top: var(--line);
 }
@@ -1143,9 +1062,6 @@ a:hover {
   }
 }
 
-
-/* ---------- 13. Photos ---------- */
-
 .photo-grid {
   display: grid;
   gap: var(--space-4);
@@ -1155,7 +1071,6 @@ a:hover {
   width: 100%;
 }
 
-/* On the phone photos go edge to edge */
 .photo-grid figure {
   margin: 0 calc(var(--margin) * -1);
 }
@@ -1165,7 +1080,6 @@ a:hover {
 }
 
 @media (min-width: 768px) {
-  /* Keep photos at a sensible size on big screens */
   .photo-grid figure {
     max-width: 800px;
     margin: 0;
@@ -1176,15 +1090,11 @@ a:hover {
   }
 }
 
-
-/* ---------- 14. Next hidden place ---------- */
-
+/* Next place */
 .next-place {
-  /* Full width on the phone: cancel the side margin of .wrap */
   margin: var(--section-gap) calc(var(--margin) * -1) 0;
 }
 
-/* The whole block is one link */
 .next-place a {
   display: grid;
   grid-template-columns: 1fr 28px;
@@ -1200,6 +1110,11 @@ a:hover {
 .next-place a:hover {
   background: var(--white);
   color: var(--night);
+}
+
+/* Grey label is too light on white */
+.next-place a:hover .label {
+  color: var(--ink-grey);
 }
 
 .next-place-name {
@@ -1252,9 +1167,7 @@ a:hover {
   }
 }
 
-
-/* ---------- 15. About page ---------- */
-
+/* About page */
 .reference-list li {
   padding: 12px 0;
   border-top: var(--line);
@@ -1267,9 +1180,7 @@ a:hover {
   font-weight: 400;
 }
 
-
-/* ---------- 16. Footer ---------- */
-
+/* Footer */
 .site-footer {
   margin-top: var(--section-gap);
   padding: var(--space-6) 0 var(--space-5);
@@ -1309,9 +1220,4 @@ a:hover {
   .footer-places {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-/* Grey labels would be too light on the white hover background */
-.next-place a:hover .label {
-  color: var(--ink-grey);
 }

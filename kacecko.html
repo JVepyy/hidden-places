@@ -37,7 +37,6 @@
 
   <main id="main">
 
-    <!-- Hero photo (own photo, faces blurred) -->
     <figure class="hero">
       <img src="img/kacecko-hero.jpg" width="1600" height="1200"
         alt="The DJ booth at Kácečko next to wooden stairs lit in green, with a round blue light in the ceiling.">
@@ -47,7 +46,6 @@
     <div class="wrap">
       <div class="place-top">
 
-        <!-- Title, one line and byline -->
         <div class="place-intro">
           <p class="label">01 / 03 · Staré Mesto</p>
           <h1 class="place-title">Kácečko</h1>
@@ -55,7 +53,6 @@
           <p class="byline">Visited by Juraj on 9 Dec 2026</p>
         </div>
 
-        <!-- Before you go: the practical facts, right after the intro -->
         <section class="before-you-go surface-light" aria-labelledby="before-title">
           <h2 id="before-title">Before you go</h2>
           <p class="last-checked">Last checked 11 Dec 2026</p>
@@ -92,12 +89,10 @@
           </dl>
 
           <div class="actions">
-            <!-- Route: Google Maps directions by public transport to the back entrance -->
             <a class="button button--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=48.14545%2C17.11461&amp;travelmode=transit">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
               Route to the door
             </a>
-            <!-- Share: handled in js/main.js -->
             <button class="button button--secondary share-button" type="button">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               Share
@@ -108,13 +103,11 @@
         </section>
       </div>
 
-      <!-- Getting home at night -->
       <section class="getting-home" aria-labelledby="home-title">
         <div class="getting-home-grid">
           <div>
             <p class="label">Getting home</p>
             <h2 id="home-title">Night bus from Centrum</h2>
-            <!-- One line, two directions: each direction says where it goes -->
             <ul class="night-lines">
               <li class="night-line">
                 <p class="night-line-head"><span class="line-badge">N61</span> from Centrum, two directions</p>
@@ -125,7 +118,6 @@
               </li>
             </ul>
 
-            <!-- Which night line goes to each student area, from this place -->
             <h3 class="area-lines-title">Night lines to student areas</h3>
             <ul class="area-lines">
               <li>
@@ -161,7 +153,7 @@
           </div>
 
           <div>
-            <!-- The form opens Google Maps with public transport from Kácečko to what you type -->
+            <!-- Plain form, so it works without JavaScript -->
             <form class="home-form" action="https://www.google.com/maps/dir/" method="get">
               <input type="hidden" name="api" value="1">
               <input type="hidden" name="origin" value="48.14545,17.11461">
@@ -191,7 +183,6 @@
         </div>
       </section>
 
-      <!-- What it is like (from my observation and from working there) -->
       <section class="section" aria-labelledby="like-title">
         <h2 class="section-title" id="like-title">What it is like</h2>
         <div class="text">
@@ -201,7 +192,6 @@
         </div>
       </section>
 
-      <!-- The story (desk research) -->
       <section class="section" aria-labelledby="story-title">
         <h2 class="section-title" id="story-title">The story</h2>
         <div class="text">
@@ -211,7 +201,6 @@
         </div>
       </section>
 
-      <!-- Photos -->
       <section class="section" aria-labelledby="photos-title">
         <h2 class="section-title" id="photos-title">Photos</h2>
         <div class="photo-grid">
@@ -223,10 +212,9 @@
         </div>
       </section>
 
-      <!-- On this week at Kácečko -->
       <section class="section" aria-labelledby="week-title">
         <h2 class="section-title" id="week-title">On this week</h2>
-        <p class="small">From the Kácečko programme, checked on 12 Dec 2026.</p>
+        <p class="small">14 to 19 December 2026. From the Kácečko programme, checked on 12 Dec 2026.</p>
         <ol class="event-list">
           <li class="event" id="language-cafe">
             <p>
@@ -330,7 +318,6 @@
         </div>
       </section>
 
-      <!-- Next hidden place: the whole block is one link -->
       <nav class="next-place" aria-label="Next hidden place">
         <a href="a4.html">
           <span>
