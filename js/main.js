@@ -28,9 +28,9 @@ if (menuButton && siteNav) {
 // Phone share menu if there is one, otherwise copy the link
 function shareSomething(title, text, url, statusBox, copyOnly) {
   statusBox.textContent = "";
+  // closing the share menu is fine, any other share error copies the link instead
   if (navigator.share && !copyOnly) {
     navigator.share({ title: title, text: text, url: url }).catch(function (error) {
-      // closing the share menu is not an error, anything else copies the link instead
       if (error.name !== "AbortError") shareSomething(title, text, url, statusBox, true);
     });
   } else if (navigator.clipboard) {
