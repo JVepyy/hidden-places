@@ -637,7 +637,7 @@ html:not(.js) .event-share {
 .past-note {
   margin: var(--space-3) 0;
   padding: 12px var(--space-3);
-  border-left: 4px solid var(--grey);
+  border: 1px solid var(--rule);
   background: var(--panel);
   font-size: var(--fs-small);
 }
